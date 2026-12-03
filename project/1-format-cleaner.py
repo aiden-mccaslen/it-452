@@ -19,40 +19,71 @@ import plotly.express as px
 from pathlib import Path
 
 # 0. Load dataset
-format_df = ss.load_lite("formats").collect().to_pandas()
+format_df = ss.load_lite('formats').collect().to_pandas()
 
-format_clean = format_df[(["format_id",
-                          "battles",
-                          "gen",
-                          "month"
+format_clean = format_df[(['format_id',
+                          'battles',
+                          'gen',
+                          'month'
                          ])].copy().drop_duplicates()
 
-format_clean[["year","month"]] = format_clean["month"].str.split("-", expand=True)
+format_clean[['year','month']] = format_clean['month'].str.split('-', expand=True)
 
-for i in ["year","month"]:
-    format_clean[i] = pd.to_numeric(format_clean[i], errors="coerce")
+for i in ['year','month']:
+    format_clean[i] = pd.to_numeric(format_clean[i], errors='coerce')
 
-print(format_clean)
+
+# print(generations.groups)
 # TODO:
 #  final graph needs to have 'battles' as the y and 'month' as the x
 # then have a two dropdowns, one for year another for generation
 # then color by format (we need to first get top 5-10 format based on # battles)
 
-format_sorted = format_clean.copy().sort_values([])
+
+# ----- battles per month sorted by format -----
+# scat = px.scatter(
+#     data_frame=format_sorted,
+#     x='month', y='battles',
+#     range_x=[0,13],
+#     color='format_id',
+#     marginal_y='box',
+#     hover_name='gen',
+#     hover_data={
+#         'gen': True,
+#         'battles': True,
+#         'format_id': True,
+#         'year': True
+#     },
+#     animation_frame='year', animation_group='battles'
+# )
+# scat.show()
+
+# print(gen_sorted.groupby(['gen','year']).all())
 
 # 1. Sift through the data to find the popular format name to reflect vgc
 
+format_sorted = format_clean.sort_values(by=['year','month','gen']).dropna()
+vgc_sorted = format_sorted[format_sorted.format_id.str.contains(pat='.*vgc*', regex=True)]
+
+vgc_formats = vgc_sorted['format_id'].drop_duplicates()
+
+print(vgc_sorted)
 
 
 # 2. Show the dataframe of most popular formats and graph top 5 per month/year.
 #       This will get our seasons/OFFICIAL REGULATION DATES
 
-
+# skipped this by just finding the right formats with regex
 
 # 3. Overlay seasons behind month with aplpha = ~.4 or whatever we're feelin
 
+battle_chart = px.line(
+    data_frame=vgc_formats,
+    x='month',
+    y='battles'
+    )
 
-
+battle_chart.show()
 # 4. use similar schema to adapt data from https://vgchistory.com/data 
 #   compare the two populations visually
 
