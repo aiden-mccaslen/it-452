@@ -62,7 +62,7 @@ for i in ['year','month']:
 
 # 1. Sift through the data to find the popular format name to reflect vgc
 
-format_sorted = format_clean.sort_values(by=['year','month','gen']).dropna()
+format_sorted = format_clean.sort_values(by=['month','year'])#,'gen']).dropna()
 vgc_sorted = format_sorted[format_sorted.format_id.str.contains(pat='.*vgc*', regex=True)]
 
 vgc_formats = vgc_sorted['format_id'].drop_duplicates()
@@ -78,9 +78,12 @@ print(vgc_sorted)
 # 3. Overlay seasons behind month with aplpha = ~.4 or whatever we're feelin
 
 battle_chart = px.line(
-    data_frame=vgc_formats,
+    data_frame=vgc_sorted,
     x='month',
-    y='battles'
+    y='battles',
+    color='format_id',
+    animation_frame='year',
+    animation_group='battles'
     )
 
 battle_chart.show()
