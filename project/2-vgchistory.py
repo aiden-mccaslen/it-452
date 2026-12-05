@@ -34,13 +34,6 @@ print(vgc_tournament_data.info())
 
 CSV_PATH = ROOT / "vgc_usage.csv"
 
-MONTHS = {
-    name: number
-    for number, full in enumerate(
-        ["january", "february", "march", "april", "may", "june", "july",
-         "august", "september", "october", "november", "december"], start=1)
-    for name in (full, full[:3], full[:4])   # "August", "Aug", "Sept"
-}
 
 usage_df = pd.read_csv(CSV_PATH)
 

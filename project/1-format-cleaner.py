@@ -55,6 +55,9 @@ smogon_sorted = smogon_sorted.copy()
 smogon_sorted["date"] = pd.to_datetime(
     smogon_sorted[["year", "month"]].assign(day=1)
 )
+# saving cleaned smogon data to csv
+# CSV_PATH = ROOT / "smogon_usage.csv"
+# smogon_sorted.to_csv(CSV_PATH)
 
 print(smogon_sorted.columns.tolist())
 
